@@ -1,65 +1,66 @@
-# Software Development Skills Full-Stack 2025-26
+# Student Task Manager
 
-## Student Information
+A study planner for capturing assignments, tracking progress and recovering a task marked complete by mistake.
 
-**Name:** Israt Farabi Orpi 
-**Student ID:** 002465533 
-**Module:** Full-Stack Module  
-**Project Name:** Student Task Manager  
+**[Download the interactive demo](https://github.com/LONER238/Student_Task_Manager/raw/refs/heads/main/study-demo.html)** · [React frontend](project/frontend/src/App.jsx) · [Express API](project/backend/routes/taskRoutes.js) · [Original walkthrough](Fullstack_IsratOrpi.mp4)
 
----
+![Study list showing the Undo action immediately after a task is completed](study-preview.png)
 
-## Repository Contents
+## Try the recovery flow
 
-This repository contains the required materials for the Software Development Skills Full-Stack module.
+Download [study-demo.html](study-demo.html) and open the saved file in a browser. It includes five sample tasks and saves changes in browser storage when available. It runs independently of the MERN application.
 
-The repository includes:
+1. Select the circle beside **Review vector analysis notes**. The task leaves the Open list and the completed count increases.
+2. Select **Undo** in the confirmation message. The same task returns with its original notes.
+3. Complete it again and refresh the page. Select **Completed**, then **Reopen**. The Open list should show the original task once.
 
-1. My name
-2. Learning diary
-3. MERN-stack project
-4. README file with instructions on how to run the project
-5. File including a link to a video of the project running
-6. Coursework notes and reflections
+## Design decisions
 
----
+The original React app keeps open and completed tasks together. Its Undo button remains beside the completed task. Filtering out finished work makes it easier to scan a long list, but it also hides the control that reverses a mistake.
 
-## Project Description
+| Decision in the demo | Reason |
+| --- | --- |
+| Open, Completed and All filters with counts | Focus on remaining work while keeping the full list available. |
+| Undo with the task title | Identify exactly which action will be reversed. |
+| Reopen in Completed | Recover an older task after the immediate message disappears. |
+| A confirmation before deletion | Distinguish permanent removal from reversible completion. |
 
-Student Task Manager is a simple MERN-stack web application created for the Full-Stack module.
+**Next usability test.** Ask students to restore a mistakenly completed task immediately and again after reloading. Record the time to recovery, requests for help and duplicate tasks. Compare with the original single-list interface before deciding whether to integrate the filters into React. No user study results are claimed.
 
-The purpose of the application is to help students manage their study tasks. The user can add new tasks, view existing tasks, mark tasks as completed, undo completed tasks, and delete tasks.
+## Run the original MERN app
 
-This project demonstrates how MongoDB, Express.js, React, and Node.js can work together in one fullstack application.
+Use Node.js 22.12+ with npm and a running local MongoDB instance. Run the following from the repository root in two terminals.
 
----
+**Terminal 1 — backend**
 
-## Technologies Used
+```sh
+cd project/backend
+npm ci
+```
 
-The project uses the following technologies:
+Create a local file named `.env` in `project/backend` with these settings. Keep it out of version control.
 
-- MongoDB
-- Express.js
-- React
-- Node.js
-- JavaScript
-- HTML
-- CSS
-- Vite
-- VS Code
-- GitHub
+```dotenv
+MONGO_URI=mongodb://127.0.0.1:27017/student_task_manager
+PORT=5000
+```
 
----
+Run `npm start` in that terminal. The API at `http://localhost:5000/api/tasks` supports listing and creating tasks, plus updating and deleting individual tasks by ID.
 
-## Course Modules Used in This Project
+**Terminal 2 — frontend**
 
-### NodeJS
+```sh
+cd project/frontend
+npm ci
+npm run dev
+```
 
-Node.js is used to run the backend server. The backend server is written in JavaScript and runs using Node.js.
+Open the local address printed by Vite. The React app connects to port 5000 and stores its tasks in MongoDB. This coursework app has a shared task list without user accounts. Run it locally.
 
-### MongoDB
+## Project history
 
-MongoDB is used as the database. The task data is stored in a MongoDB database called:
+**Israt Farabi Orpi** · LUT University · Software Development Skills, Full-Stack module, 2025–2026
 
-```text
-student_task_manager
+The original MERN coursework is in [project](project/). The standalone HTML, CSS and JavaScript demo is a later AI-assisted design exploration using a separate data store.
+
+[Coursework notes](coursework.md) · [Learning diary](IsratOrpi_learning_diary.pdf) · [Original screenshots](screenshots/)
